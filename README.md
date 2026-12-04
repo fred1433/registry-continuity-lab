@@ -35,22 +35,25 @@ The first `./lab` call creates `.venv/` and installs `requirements.txt`.
 
 | | What is done | What must be true |
 |---|---|---|
-| A | Normal import of the whole registry | Gate PASS on every check below; a signed-in owner reads their own dogs and not another owner's |
-| B | The migration is killed with SIGKILL inside a batch, then resumed, then rerun with every checkpoint deleted | The killed batch is rolled back whole; resume and rerun both PASS; fingerprints identical |
-| C | One dog is written with the wrong owner, every count unchanged | Gate BLOCKED, and the report names the dog and both owners |
-| D | The same payment event is delivered twice, concurrently | The effect happens once; a control handler without the event ledger shows it twice, so the test can fail |
-| E | Old certificate links are requested after the move | `301` to the new path, then `200`; every old link mapped |
+| A | Normal import of the whole registry | Gate PASS on every check below. Queried with the `authenticated` database role as a fictional owner: their own payments visible, another owner's payment not; every other table denied to `anon` and `authenticated` |
+| B | The migration is killed with SIGKILL inside a batch, then resumed, then rerun with every checkpoint deleted; then a payment, an audit event and a date of birth are edited in the source and the full rerun runs again | The killed batch is rolled back whole; resume and reruns all PASS; fingerprints identical; the edits arrive and the date of birth keeps its UK date |
+| C | One dog is written with the wrong owner, every count unchanged; then, separately, one breeder's kennel approval is written inverted | Gate BLOCKED both times, and the report names the dog and both owners, then the breeder and the field |
+| D | The same payment event is delivered twice, concurrently; and an event arrives before its customer has been copied | The effect happens once; a control handler without the event ledger shows it twice, so the test can fail. The early event is not recorded and answered 503; the retry after the copy applies it once |
+| E | Old certificate links are requested after the move, as printed and with `?src=qr`, a trailing slash or capitals | Every old link mapped; `301` to the new path, then `200` with the right dog, checked in the page served |
 
 Checks run by A, B and C (`registrylab/checks.py`): counts per business entity;
 identical normalised facts for owners, dogs, parentage, current owner,
 transfers, litters, payments, audit events and certificate links (SHA-256 per
-entity, both sides); no orphan reference; no duplicate registration, microchip,
-payment, transfer or audit event; no dog its own ancestor; sires male, dams
-female, parents born first; current owner equals the last transfer recipient;
-amounts per currency and status, never summed across currencies; anonymised
-accounts still anonymised while their dogs stay in other dogs' pedigrees; Google
-identity and payment customer kept per account; 50 dogs drawn with a fixed seed
-and compared field by field.
+entity, both sides), covering every field of the source (`docs/mapping.md`
+lists each one and the check that compares it); date-only fields compared on
+the UK calendar, and blocked when they are not a midnight; no orphan
+reference; no duplicate registration, microchip, payment, transfer or audit
+event; no dog its own ancestor; sires male, dams female, parents born first;
+current owner equals the last transfer recipient; amounts per currency and
+status, never summed across currencies; selected personal fields of
+anonymised accounts stay cleared while their dogs stay in other dogs'
+pedigrees; third-party sign-in identity and payment customer kept per
+account; 50 dogs drawn with a fixed seed and compared field by field.
 
 ## Reading a failure
 
@@ -65,24 +68,31 @@ discrepancy points at the right link. Any trial whose outcome reads
 Each batch writes its rows and moves its checkpoint in one transaction
 (`migration_checkpoints`). After a crash, run the migration again: it starts
 from the last committed batch. If the checkpoints are lost, a full rerun is
-still safe: every write is an upsert keyed on the source id (`legacy_id`).
+still safe: every write is an upsert keyed on the source id (`legacy_id`)
+that rewrites every column, so it also carries edits made in the source in
+the meantime (trial B).
 See `docs/adr/0002-idempotence.md`.
 
 ## Where things are
 
 - `lab.toml`: seed and volumes. Change them and rerun; every number in
   `results/` comes from a run.
-- `sql/schema.sql`, `sql/rls.sql`: target schema and the one example policy.
-  `sql/local_supabase_shim.sql` recreates locally the roles and `auth.uid()`
-  a Supabase project already provides.
+- `sql/schema.sql`, `sql/rls.sql`: target schema; every table closed to the
+  public roles, and one example policy (an owner reads their own payments).
+  `sql/local_supabase_shim.sql` recreates locally the roles, `auth.uid()` and
+  the default grants a Supabase project already has.
 - `registrylab/`: generator, migration, checks, trials, command line.
 - `results/`: the archived runs, each stamped with the code version and seed.
-- `docs/runbook.md`, `docs/mapping.md`, `docs/adr/`: how to operate it and why
-  it is built this way. `AGENTS.md` repeats the commands for coding assistants.
+- `docs/runbook.md`, `docs/mapping.md`, `docs/adr/`: how to operate it, where
+  every field goes, and why it is built this way. `AGENTS.md` repeats the
+  commands for coding assistants.
 
 ## Limits
 
-Local runs on a laptop, a few thousand fictional records. The trials prove the
-method (reconciliation, resume, blocking, idempotent events, link
-preservation), not the timing of a real platform: the freeze window of a real
-move is sized from a rehearsal on an authorised copy of the real data.
+Local runs on a laptop, a few thousand fictional records, from a source that
+does not change during the copy. The trials prove the method
+(reconciliation, resume, blocking, idempotent events, link preservation).
+They do not prove the timing of a real platform, a cutover service by
+service, or a rollback after new writes: those are rehearsed on an
+authorised copy of the real data, and the freeze window is sized from that
+rehearsal.

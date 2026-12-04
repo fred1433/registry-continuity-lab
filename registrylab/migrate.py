@@ -10,6 +10,7 @@ import os
 import sys
 import time
 import uuid
+from zoneinfo import ZoneInfo
 
 from bson import ObjectId
 from psycopg.types.json import Jsonb
@@ -17,6 +18,7 @@ from psycopg.types.json import Jsonb
 from .services import mongo, pg
 
 NS = uuid.UUID("6f1c2a0e-3b7d-4c55-9a51-0d6c2b9e7a11")
+UK = ZoneInfo("Europe/London")
 
 
 def uid(entity, key):
@@ -28,25 +30,32 @@ def _uid_or_none(entity, key):
 
 
 def _date(dt):
-    return dt.date()
+    """A date-only field is the calendar date a UK user typed, whether it was
+    stored at midnight UTC or at midnight UK time (23:00 UTC in summer)."""
+    return dt.astimezone(UK).date()
 
 
 class Options:
-    def __init__(self, fault_owner_dog=None, slow_pass=None, slow_ms=0):
+    def __init__(self, fault_owner_dog=None, fault_kennel_owner=None, slow_pass=None, slow_ms=0):
         self.fault_owner_dog = fault_owner_dog
+        self.fault_kennel_owner = fault_kennel_owner
         self.slow_pass = slow_pass
         self.slow_ms = slow_ms
 
 
-def _owner_row(u):
+def _owner_row(u, opts):
     k = u.get("kennel") or {}
+    approved = k.get("approved")
+    if opts.fault_kennel_owner is not None and u["_id"] == opts.fault_kennel_owner:
+        approved = not approved                   # deliberate mapping fault for trial C, second case
     return (uid("owner", u["_id"]), str(u["_id"]), u.get("email"), u.get("fullName"), k.get("name"),
-            k.get("affix"), u.get("passwordHash"), u.get("googleSub"), u.get("stripeCustomerId"),
-            u.get("anonymisedAt"), u["createdAt"])
+            k.get("affix"), approved, u.get("passwordHash"), u.get("ssoSubject"), u.get("stripeCustomerId"),
+            u.get("connectedAccount"), u["currency"], u.get("anonymisedAt"), u["createdAt"])
 
 
 def _litter_row(x):
-    return (uid("litter", x["_id"]), str(x["_id"]), uid("owner", x["breederId"]), _date(x["whelpedOn"]))
+    return (uid("litter", x["_id"]), str(x["_id"]), uid("owner", x["breederId"]), _date(x["whelpedOn"]),
+            x["createdAt"])
 
 
 def _dog_row(x, opts):
@@ -61,16 +70,20 @@ def _dog_row(x, opts):
 PASSES = [
     # name, source collection, sql, row builder(s) -> list of tuples
     ("owners", "users",
-     """insert into owners (id, legacy_id, email, full_name, kennel_name, kennel_affix, password_hash,
-        google_sub, stripe_customer_id, anonymised_at, created_at) values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+     """insert into owners (id, legacy_id, email, full_name, kennel_name, kennel_affix, kennel_approved,
+        password_hash, sso_subject, stripe_customer_id, connected_account, currency, anonymised_at, created_at)
+        values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
         on conflict (legacy_id) do update set email=excluded.email, full_name=excluded.full_name,
-        kennel_name=excluded.kennel_name, kennel_affix=excluded.kennel_affix, password_hash=excluded.password_hash,
-        google_sub=excluded.google_sub, stripe_customer_id=excluded.stripe_customer_id,
+        kennel_name=excluded.kennel_name, kennel_affix=excluded.kennel_affix,
+        kennel_approved=excluded.kennel_approved, password_hash=excluded.password_hash,
+        sso_subject=excluded.sso_subject, stripe_customer_id=excluded.stripe_customer_id,
+        connected_account=excluded.connected_account, currency=excluded.currency,
         anonymised_at=excluded.anonymised_at, created_at=excluded.created_at""",
-     lambda d, o: [_owner_row(d)]),
+     lambda d, o: [_owner_row(d, o)]),
     ("litters", "litters",
-     """insert into litters (id, legacy_id, breeder_id, whelped_on) values (%s,%s,%s,%s)
-        on conflict (legacy_id) do update set breeder_id=excluded.breeder_id, whelped_on=excluded.whelped_on""",
+     """insert into litters (id, legacy_id, breeder_id, whelped_on, created_at) values (%s,%s,%s,%s,%s)
+        on conflict (legacy_id) do update set breeder_id=excluded.breeder_id, whelped_on=excluded.whelped_on,
+        created_at=excluded.created_at""",
      lambda d, o: [_litter_row(d)]),
     ("dogs", "dogs",
      """insert into dogs (id, legacy_id, reg_no, name, breed, sex, born_on, microchip, litter_id, owner_id,
@@ -96,14 +109,18 @@ PASSES = [
     ("payments", "payments",
      """insert into payments (id, legacy_id, owner_id, amount_minor, currency, purpose, provider_ref,
         connected_account, reference, status, created_at) values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-        on conflict (legacy_id) do update set amount_minor=excluded.amount_minor, currency=excluded.currency,
-        status=excluded.status""",
+        on conflict (legacy_id) do update set owner_id=excluded.owner_id, amount_minor=excluded.amount_minor,
+        currency=excluded.currency, purpose=excluded.purpose, provider_ref=excluded.provider_ref,
+        connected_account=excluded.connected_account, reference=excluded.reference, status=excluded.status,
+        created_at=excluded.created_at""",
      lambda d, o: [(uid("payment", d["_id"]), str(d["_id"]), uid("owner", d["userId"]), d["amountMinor"],
                     d["currency"], d["purpose"], d["providerRef"], d.get("connectedAccount"), d.get("reference"),
                     d["status"], d["createdAt"])]),
     ("audit_events", "audit_log",
      """insert into audit_events (id, legacy_id, at, actor_id, action, entity, entity_legacy_id, meta)
-        values (%s,%s,%s,%s,%s,%s,%s,%s) on conflict (legacy_id) do nothing""",
+        values (%s,%s,%s,%s,%s,%s,%s,%s) on conflict (legacy_id) do update set at=excluded.at,
+        actor_id=excluded.actor_id, action=excluded.action, entity=excluded.entity,
+        entity_legacy_id=excluded.entity_legacy_id, meta=excluded.meta""",
      lambda d, o: [(uid("audit", d["_id"]), str(d["_id"]), d["at"], _uid_or_none("owner", d.get("actorId")),
                     d["action"], d["entity"], str(d["entityId"]), Jsonb({}))]),
     ("legacy_links", "dogs",

@@ -8,13 +8,16 @@ create table owners (
   full_name          text,
   kennel_name        text,
   kennel_affix       text,
+  kennel_approved    boolean,       -- null when the account has no kennel
   password_hash      text,          -- carried as is, never re-hashed
-  google_sub         text unique,   -- Google sign-in identity
+  sso_subject        text unique,   -- third-party sign-in identity
   stripe_customer_id text unique,   -- payment customer reference
-  pack_credits       integer not null default 0,
+  connected_account  text,          -- payout account reference, when the kennel has one
+  currency           char(3) not null,
+  pack_credits       integer not null default 0,   -- target only: written by payment events
   anonymised_at      timestamptz,
   created_at         timestamptz not null,
-  check (anonymised_at is null or (email is null and full_name is null and password_hash is null and google_sub is null))
+  check (anonymised_at is null or (email is null and full_name is null and password_hash is null and sso_subject is null))
 );
 
 create table litters (
@@ -23,7 +26,8 @@ create table litters (
   breeder_id  uuid not null references owners(id),
   sire_id     uuid,
   dam_id      uuid,
-  whelped_on  date not null
+  whelped_on  date not null,
+  created_at  timestamptz not null
 );
 
 create table dogs (

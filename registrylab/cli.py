@@ -48,7 +48,8 @@ def _print_detail(t):
             print("  [%s] %s" % ("ok " if c["status"] == "pass" else "FAIL", c["label"]))
             for d in c["diff"]:
                 print("         %s  %s: source %s | target %s" % (d["key"], d["field"], d["source"], d["target"]))
-    for key in ("rls", "after_kill", "injected", "with_event_ledger", "control_without_ledger", "http_sample"):
+    for key in ("rls", "after_kill", "rerun_after_source_edit", "injected", "second_mutation", "customer_not_yet_copied",
+                "with_event_ledger", "control_without_ledger", "link_variants", "http_sample"):
         if key in r:
             print("%s: %s" % (key, json.dumps(r[key])))
     if "first_response" in r:

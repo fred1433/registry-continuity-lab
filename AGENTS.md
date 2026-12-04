@@ -18,7 +18,11 @@ Instructions for coding assistants working in this repository.
 - Every number written in docs must come from a file in `results/`.
 - A migration change is done only when `./lab trial all` returns 0 and `./lab determinism` returns 0.
 - Trial C is expected to block. If it passes, the checks have lost the ability to see a wrong owner: treat that as a failure.
-- Writes to the target are upserts keyed on `legacy_id`; never introduce a plain INSERT in `registrylab/migrate.py`.
+- Writes to the target are upserts keyed on `legacy_id` that rewrite every column; never introduce a plain INSERT
+  or an `ON CONFLICT DO NOTHING` in `registrylab/migrate.py`.
+- A new source field gets a target column, a place in `checks.source_facts` and `checks.TARGET_SQL`, and a line
+  in `docs/mapping.md`. A field carried but not compared lets the gate pass on a partial copy.
+- Every new table is closed to `anon` and `authenticated` by `sql/rls.sql`; open it only with a policy and a test.
 - The checkpoint row and the batch it describes are written in the same transaction.
 
 ## Reading a failure

@@ -77,7 +77,7 @@ def build(cfg):
         u = {"_id": ids.make("users", at), "email": "%s.%s%d@example.test" % (first.lower(), last.lower(), i),
              "fullName": "%s %s" % (first, last), "kennel": kennel,
              "passwordHash": "$2b$10$" + _token(rng, 53, string.ascii_letters + string.digits + "./"),
-             "googleSub": ("g-%021d" % rng.randrange(10**20)) if rng.random() < 0.3 else None,
+             "ssoSubject": ("sso-%021d" % rng.randrange(10**20)) if rng.random() < 0.3 else None,
              "stripeCustomerId": "cus_test_" + _token(rng, 14),
              "connectedAccount": ("acct_test_" + _token(rng, 16)) if kennel and kennel["approved"] else None,
              "currency": rng.choices(["GBP", "USD", "EUR"], [85, 10, 5])[0],
@@ -213,7 +213,7 @@ def build(cfg):
                   and any(x["breederId"] == u["_id"] and x["_id"] in parents for x in dogs)]
     for u in rng.sample(candidates, min(d["anonymised_owners"], len(candidates))):
         at = _between(rng, u["createdAt"] + timedelta(days=30), END)
-        u.update({"email": None, "fullName": None, "passwordHash": None, "googleSub": None, "anonymisedAt": at})
+        u.update({"email": None, "fullName": None, "passwordHash": None, "ssoSubject": None, "anonymisedAt": at})
         audit.append(("owner.anonymised", at, None, "owner", u["_id"]))
 
     audit_docs = []

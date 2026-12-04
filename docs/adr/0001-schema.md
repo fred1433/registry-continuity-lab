@@ -17,8 +17,9 @@ so the migration never depends on the order in which documents were created.
 
 Personal fields of anonymised accounts must stay empty: a table constraint on
 `owners` refuses a row that carries both `anonymised_at` and a name, email,
-password hash or Google identity.
+password hash or sign-in identity.
 
-Password hashes and Google identities are carried as they are. Whether real
+Every source field has a column and a check (`docs/mapping.md`). Password
+hashes and third-party sign-in identities are carried as they are. Whether real
 hashes can be imported by the target authentication system depends on their
 format; that is confirmed on the real data before any move.
