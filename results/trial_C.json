@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:22:04Z",
-  "finished_at": "2026-12-04T13:22:07Z",
+  "started_at": "2026-12-04T13:23:11Z",
+  "finished_at": "2026-12-04T13:23:16Z",
   "injected": {
     "dog_reg_no": "FX-25-10693",
     "dog_name": "Ashgrove Wren",
@@ -14,66 +14,66 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.062
+        "seconds": 0.08
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.088
+        "seconds": 0.056
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.295
+        "seconds": 1.075
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.235
+        "seconds": 0.563
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.025
+        "seconds": 0.05
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.303
+        "seconds": 0.458
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.18
+        "seconds": 0.363
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 0.684
+        "seconds": 0.998
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.165
+        "seconds": 0.251
       }
     ],
-    "seconds": 2.047
+    "seconds": 3.9
   },
   "reconciliation": {
     "gate": "BLOCKED",
@@ -389,7 +389,7 @@
   "outcome": "as expected",
   "trial": "C",
   "title": "Wrong owner injected, counts identical: the cutover is blocked",
-  "code_version": "4ff6351",
+  "code_version": "ce3b37c",
   "seed": 20261204,
   "fictional": true
 }
