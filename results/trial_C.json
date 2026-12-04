@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:23:11Z",
-  "finished_at": "2026-12-04T13:23:16Z",
+  "started_at": "2026-12-04T13:26:37Z",
+  "finished_at": "2026-12-04T13:26:42Z",
   "injected": {
     "dog_reg_no": "FX-25-10693",
     "dog_name": "Ashgrove Wren",
@@ -14,7 +14,7 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.08
+        "seconds": 0.099
       },
       {
         "pass": "litters",
@@ -28,52 +28,52 @@
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 1.075
+        "seconds": 0.728
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.563
+        "seconds": 0.9
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.05
+        "seconds": 0.113
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.458
+        "seconds": 0.503
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.363
+        "seconds": 0.421
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 0.998
+        "seconds": 1.74
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.251
+        "seconds": 0.36
       }
     ],
-    "seconds": 3.9
+    "seconds": 4.926
   },
   "reconciliation": {
     "gate": "BLOCKED",
@@ -389,7 +389,7 @@
   "outcome": "as expected",
   "trial": "C",
   "title": "Wrong owner injected, counts identical: the cutover is blocked",
-  "code_version": "ce3b37c",
+  "code_version": "a0857f8",
   "seed": 20261204,
   "fictional": true
 }

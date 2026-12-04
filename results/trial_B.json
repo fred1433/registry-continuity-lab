@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:23:03Z",
-  "finished_at": "2026-12-04T13:23:11Z",
+  "started_at": "2026-12-04T13:26:27Z",
+  "finished_at": "2026-12-04T13:26:37Z",
   "after_kill": {
     "signal": "SIGKILL",
     "return_code": -9,
@@ -20,35 +20,35 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": "6ab8bca30100000000000258",
-        "seconds": 0.004
+        "seconds": 0.009
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": "6adeeb9d0300000000001701",
-        "seconds": 0.007
+        "seconds": 0.005
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": "6b17eb3302000000000002b5",
-        "seconds": 0.011
+        "seconds": 0.006
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": "6b17eb3302000000000002b5",
-        "seconds": 0.005
+        "seconds": 0.004
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": "6adeeb9d0300000000001701",
-        "seconds": 0.002
+        "seconds": 0.001
       },
       {
         "pass": "transfers",
@@ -62,24 +62,24 @@
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": "6b093d2c0400000000000773",
-        "seconds": 0.001
+        "seconds": 0.002
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": "660b4b530500000000001f3c",
-        "seconds": 0.975
+        "seconds": 0.993
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.328
+        "seconds": 0.246
       }
     ],
-    "seconds": 1.344
+    "seconds": 1.271
   },
   "reconciliation_after_resume": {
     "gate": "PASS",
@@ -380,66 +380,66 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.096
+        "seconds": 0.057
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.068
+        "seconds": 0.025
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.541
+        "seconds": 0.353
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.429
+        "seconds": 0.499
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.092
+        "seconds": 0.029
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.195
+        "seconds": 0.456
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.229
+        "seconds": 0.395
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 1.047
+        "seconds": 0.78
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.248
+        "seconds": 0.255
       }
     ],
-    "seconds": 2.951
+    "seconds": 2.857
   },
   "reconciliation_after_rerun": {
     "gate": "PASS",
@@ -738,7 +738,7 @@
   "outcome": "as expected",
   "trial": "B",
   "title": "Killed mid-batch, then resumed: no duplicate, no lost event",
-  "code_version": "ce3b37c",
+  "code_version": "a0857f8",
   "seed": 20261204,
   "fictional": true
 }
