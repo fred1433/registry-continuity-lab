@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:26:23Z",
-  "finished_at": "2026-12-04T13:26:26Z",
+  "started_at": "2026-12-04T14:15:35Z",
+  "finished_at": "2026-12-04T14:15:38Z",
   "seeded_now": false,
   "source_counts": {
     "users": 600,
@@ -16,68 +16,68 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.032
+        "seconds": 0.073
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.047
+        "seconds": 0.089
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.421
+        "seconds": 0.387
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.422
+        "seconds": 0.466
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.095
+        "seconds": 0.065
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.3
+        "seconds": 0.23
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.319
+        "seconds": 0.336
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 1.189
+        "seconds": 1.118
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.331
+        "seconds": 0.264
       }
     ],
-    "seconds": 3.159
+    "seconds": 3.032
   },
-  "throughput_docs_per_second": 5955.4,
+  "throughput_docs_per_second": 6204.8,
   "reconciliation": {
     "gate": "PASS",
     "checks": [
@@ -114,8 +114,8 @@
         "id": "facts:owners",
         "label": "Business facts identical: owners",
         "status": "pass",
-        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
-        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
+        "source": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
+        "target": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
         "detail": "",
         "diff": []
       },
@@ -123,8 +123,8 @@
         "id": "facts:dogs",
         "label": "Business facts identical: dogs",
         "status": "pass",
-        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
-        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
+        "source": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
+        "target": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
         "detail": "",
         "diff": []
       },
@@ -159,8 +159,8 @@
         "id": "facts:litters",
         "label": "Business facts identical: litters",
         "status": "pass",
-        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
-        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
+        "source": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
+        "target": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
         "detail": "",
         "diff": []
       },
@@ -188,6 +188,15 @@
         "status": "pass",
         "source": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
         "target": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "dates",
+        "label": "Date-only fields: a midnight in UTC or UK time, compared on the UK calendar",
+        "status": "pass",
+        "source": null,
+        "target": 0,
         "detail": "",
         "diff": []
       },
@@ -288,7 +297,7 @@
       },
       {
         "id": "anonymised",
-        "label": "Anonymised accounts stay anonymised; their dogs stay in the pedigree",
+        "label": "Anonymised accounts: selected personal fields stay cleared; their dogs stay in the pedigree",
         "status": "pass",
         "source": {
           "anonymised_accounts": 18
@@ -302,14 +311,14 @@
       },
       {
         "id": "identities",
-        "label": "Each account keeps its Google identity and payment customer",
+        "label": "Each account keeps its sign-in identity and payment customer",
         "status": "pass",
         "source": {
-          "google": 163,
+          "sign_in_identity": 163,
           "payment_customer": 600
         },
         "target": {
-          "google": 163,
+          "sign_in_identity": 163,
           "payment_customer": 600
         },
         "detail": "",
@@ -321,7 +330,7 @@
         "status": "pass",
         "source": {
           "dogs": 50,
-          "fields": 690
+          "fields": 740
         },
         "target": {
           "mismatches": 0
@@ -332,12 +341,12 @@
     ],
     "fingerprints": {
       "owners": {
-        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
-        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf"
+        "source": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
+        "target": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d"
       },
       "dogs": {
-        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
-        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5"
+        "source": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
+        "target": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86"
       },
       "parentage": {
         "source": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3",
@@ -352,8 +361,8 @@
         "target": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9"
       },
       "litters": {
-        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
-        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074"
+        "source": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
+        "target": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263"
       },
       "payments": {
         "source": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3",
@@ -372,11 +381,36 @@
   },
   "rls": {
     "role": "authenticated",
-    "policy": "owner_reads_own_dogs",
-    "own_dogs_in_source": 5,
-    "own_dogs_visible": 5,
-    "other_owner_dog": "FX-26-10176",
-    "other_owner_dog_visible": 0,
+    "policy": "owner_reads_own_payments",
+    "own_payments_in_source": 5,
+    "own_payments_visible": 5,
+    "other_owner_payment": "pi_test_GAmW\u2026",
+    "other_owner_payment_visible": 0,
+    "tables_with_rls": 9,
+    "tables": 9,
+    "closed_to_public_roles": {
+      "anon": {
+        "owners": "denied",
+        "payments": "denied",
+        "audit_events": "denied",
+        "dogs": "denied",
+        "litters": "denied",
+        "ownership_transfers": "denied",
+        "legacy_links": "denied",
+        "stripe_events": "denied",
+        "migration_checkpoints": "denied"
+      },
+      "authenticated": {
+        "owners": "denied",
+        "audit_events": "denied",
+        "dogs": "denied",
+        "litters": "denied",
+        "ownership_transfers": "denied",
+        "legacy_links": "denied",
+        "stripe_events": "denied",
+        "migration_checkpoints": "denied"
+      }
+    },
     "status": "pass"
   },
   "featured": {
@@ -427,7 +461,7 @@
           "seq": 1,
           "from": "Florence Yardley",
           "to": "Tobias Wray",
-          "date": "2025-09-02",
+          "date": "2025-09-03",
           "code": "TR-B2YSJANM"
         },
         {
@@ -442,16 +476,31 @@
         "provider_ref": "pi_test_adv86hxjpXi6nGc7ZVXkcXql",
         "amount_minor": 1500,
         "currency": "GBP"
-      }
+      },
+      "audit_events": [
+        {
+          "action": "dog.registered",
+          "date": "2025-07-30"
+        },
+        {
+          "action": "dog.transferred",
+          "date": "2025-09-03"
+        },
+        {
+          "action": "dog.transferred",
+          "date": "2026-10-04"
+        }
+      ]
     },
     "breeder_kennel": "Ashgrove",
-    "legacy_certificate_path": "/certificates/6889c113020000000000036d"
+    "legacy_certificate_path": "/certificates/6889c113020000000000036d",
+    "created_at_uk": "2025-07-30"
   },
-  "expected": "gate PASS, RLS: own dogs visible, another owner's dog invisible",
+  "expected": "gate PASS; RLS: own payments visible, another owner's payment invisible, every other table closed to anon and authenticated",
   "outcome": "as expected",
   "trial": "A",
   "title": "Normal import: the record, its links and its history arrive intact",
-  "code_version": "a0857f8",
+  "code_version": "fc83537",
   "seed": 20261204,
   "fictional": true
 }

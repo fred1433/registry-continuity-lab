@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:26:27Z",
-  "finished_at": "2026-12-04T13:26:37Z",
+  "started_at": "2026-12-04T14:15:39Z",
+  "finished_at": "2026-12-04T14:15:51Z",
   "after_kill": {
     "signal": "SIGKILL",
     "return_code": -9,
@@ -20,42 +20,42 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": "6ab8bca30100000000000258",
-        "seconds": 0.009
+        "seconds": 0.004
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": "6adeeb9d0300000000001701",
-        "seconds": 0.005
+        "seconds": 0.002
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": "6b17eb3302000000000002b5",
-        "seconds": 0.006
+        "seconds": 0.002
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": "6b17eb3302000000000002b5",
-        "seconds": 0.004
+        "seconds": 0.002
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": "6adeeb9d0300000000001701",
-        "seconds": 0.001
+        "seconds": 0.002
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": "6b17eb3302000000000002b5",
-        "seconds": 0.001
+        "seconds": 0.002
       },
       {
         "pass": "payments",
@@ -69,17 +69,17 @@
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": "660b4b530500000000001f3c",
-        "seconds": 0.993
+        "seconds": 0.753
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.246
+        "seconds": 0.279
       }
     ],
-    "seconds": 1.271
+    "seconds": 1.052
   },
   "reconciliation_after_resume": {
     "gate": "PASS",
@@ -117,8 +117,8 @@
         "id": "facts:owners",
         "label": "Business facts identical: owners",
         "status": "pass",
-        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
-        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
+        "source": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
+        "target": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
         "detail": "",
         "diff": []
       },
@@ -126,8 +126,8 @@
         "id": "facts:dogs",
         "label": "Business facts identical: dogs",
         "status": "pass",
-        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
-        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
+        "source": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
+        "target": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
         "detail": "",
         "diff": []
       },
@@ -162,8 +162,8 @@
         "id": "facts:litters",
         "label": "Business facts identical: litters",
         "status": "pass",
-        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
-        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
+        "source": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
+        "target": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
         "detail": "",
         "diff": []
       },
@@ -191,6 +191,15 @@
         "status": "pass",
         "source": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
         "target": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "dates",
+        "label": "Date-only fields: a midnight in UTC or UK time, compared on the UK calendar",
+        "status": "pass",
+        "source": null,
+        "target": 0,
         "detail": "",
         "diff": []
       },
@@ -291,7 +300,7 @@
       },
       {
         "id": "anonymised",
-        "label": "Anonymised accounts stay anonymised; their dogs stay in the pedigree",
+        "label": "Anonymised accounts: selected personal fields stay cleared; their dogs stay in the pedigree",
         "status": "pass",
         "source": {
           "anonymised_accounts": 18
@@ -305,14 +314,14 @@
       },
       {
         "id": "identities",
-        "label": "Each account keeps its Google identity and payment customer",
+        "label": "Each account keeps its sign-in identity and payment customer",
         "status": "pass",
         "source": {
-          "google": 163,
+          "sign_in_identity": 163,
           "payment_customer": 600
         },
         "target": {
-          "google": 163,
+          "sign_in_identity": 163,
           "payment_customer": 600
         },
         "detail": "",
@@ -324,7 +333,7 @@
         "status": "pass",
         "source": {
           "dogs": 50,
-          "fields": 690
+          "fields": 740
         },
         "target": {
           "mismatches": 0
@@ -335,12 +344,12 @@
     ],
     "fingerprints": {
       "owners": {
-        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
-        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf"
+        "source": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
+        "target": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d"
       },
       "dogs": {
-        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
-        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5"
+        "source": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
+        "target": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86"
       },
       "parentage": {
         "source": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3",
@@ -355,8 +364,8 @@
         "target": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9"
       },
       "litters": {
-        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
-        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074"
+        "source": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
+        "target": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263"
       },
       "payments": {
         "source": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3",
@@ -380,66 +389,66 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.057
+        "seconds": 0.114
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.025
+        "seconds": 0.039
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.353
+        "seconds": 0.542
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.499
+        "seconds": 0.404
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.029
+        "seconds": 0.264
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.456
+        "seconds": 0.545
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.395
+        "seconds": 0.198
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 0.78
+        "seconds": 1.123
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.255
+        "seconds": 0.309
       }
     ],
-    "seconds": 2.857
+    "seconds": 3.555
   },
   "reconciliation_after_rerun": {
     "gate": "PASS",
@@ -477,8 +486,8 @@
         "id": "facts:owners",
         "label": "Business facts identical: owners",
         "status": "pass",
-        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
-        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
+        "source": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
+        "target": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
         "detail": "",
         "diff": []
       },
@@ -486,8 +495,8 @@
         "id": "facts:dogs",
         "label": "Business facts identical: dogs",
         "status": "pass",
-        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
-        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
+        "source": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
+        "target": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
         "detail": "",
         "diff": []
       },
@@ -522,8 +531,8 @@
         "id": "facts:litters",
         "label": "Business facts identical: litters",
         "status": "pass",
-        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
-        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
+        "source": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
+        "target": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
         "detail": "",
         "diff": []
       },
@@ -551,6 +560,15 @@
         "status": "pass",
         "source": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
         "target": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "dates",
+        "label": "Date-only fields: a midnight in UTC or UK time, compared on the UK calendar",
+        "status": "pass",
+        "source": null,
+        "target": 0,
         "detail": "",
         "diff": []
       },
@@ -651,7 +669,7 @@
       },
       {
         "id": "anonymised",
-        "label": "Anonymised accounts stay anonymised; their dogs stay in the pedigree",
+        "label": "Anonymised accounts: selected personal fields stay cleared; their dogs stay in the pedigree",
         "status": "pass",
         "source": {
           "anonymised_accounts": 18
@@ -665,14 +683,14 @@
       },
       {
         "id": "identities",
-        "label": "Each account keeps its Google identity and payment customer",
+        "label": "Each account keeps its sign-in identity and payment customer",
         "status": "pass",
         "source": {
-          "google": 163,
+          "sign_in_identity": 163,
           "payment_customer": 600
         },
         "target": {
-          "google": 163,
+          "sign_in_identity": 163,
           "payment_customer": 600
         },
         "detail": "",
@@ -684,7 +702,7 @@
         "status": "pass",
         "source": {
           "dogs": 50,
-          "fields": 690
+          "fields": 740
         },
         "target": {
           "mismatches": 0
@@ -695,12 +713,12 @@
     ],
     "fingerprints": {
       "owners": {
-        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
-        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf"
+        "source": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d",
+        "target": "1fe0de4c235983b06546dcd0a6767f0d74b29b912e8c58ede95ace68fa22f19d"
       },
       "dogs": {
-        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
-        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5"
+        "source": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86",
+        "target": "10c86e1e5cb9d2fad82d6b1e79d91813f41e2c409ce344ba90dc4126ea682b86"
       },
       "parentage": {
         "source": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3",
@@ -715,8 +733,8 @@
         "target": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9"
       },
       "litters": {
-        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
-        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074"
+        "source": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263",
+        "target": "e9dc3afd7fe6018887b074276f68be246753689ecf5b20e93223edb77f561263"
       },
       "payments": {
         "source": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3",
@@ -734,11 +752,26 @@
     "blocked_by": []
   },
   "fingerprints_identical_after_rerun": true,
-  "expected": "killed batch rolled back whole; resume and full rerun both PASS with identical fingerprints",
+  "rerun_after_source_edit": {
+    "edited": [
+      "payment purpose and reference",
+      "audit event action",
+      "date of birth re-saved at UK midnight, summer time"
+    ],
+    "dog": "FX-23-14330",
+    "dob_stored": "2023-06-10T23:00:00Z",
+    "born_on_in_target": "2023-06-11",
+    "uk_date": "2023-06-11",
+    "seconds": 2.767,
+    "gate": "PASS",
+    "blocked_by": [],
+    "status": "pass"
+  },
+  "expected": "killed batch rolled back whole; resume and full rerun both PASS with identical fingerprints; a full rerun after source edits PASS",
   "outcome": "as expected",
   "trial": "B",
   "title": "Killed mid-batch, then resumed: no duplicate, no lost event",
-  "code_version": "a0857f8",
+  "code_version": "fc83537",
   "seed": 20261204,
   "fictional": true
 }
