@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Entry point: ./lab <command>. Creates the Python environment on first use.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ ! -x "$here/.venv/bin/python" ]; then
+  echo "First run: creating .venv and installing requirements..." >&2
+  python3 -m venv "$here/.venv"
+  "$here/.venv/bin/pip" install -q -r "$here/requirements.txt"
+fi
+cd "$here"
+exec "$here/.venv/bin/python" -m registrylab "$@"

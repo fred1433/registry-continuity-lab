@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-04T13:19:38Z",
+  "finished_at": "2026-12-04T13:19:44Z",
+  "event": {
+    "id": "evt_test_lab_0001",
+    "type": "checkout.session.completed",
+    "data": {
+      "object": {
+        "customer": "cus_test_\u2026",
+        "metadata": {
+          "product": "pedigree_pack",
+          "quantity": 5
+        }
+      }
+    }
+  },
+  "with_event_ledger": {
+    "deliveries": 2,
+    "replies": [
+      "applied",
+      "duplicate ignored"
+    ],
+    "credits_added": 5,
+    "ledger_rows": 1
+  },
+  "control_without_ledger": {
+    "deliveries": 2,
+    "replies": [
+      "applied",
+      "applied"
+    ],
+    "credits_added": 10
+  },
+  "expected": "with the ledger +5 once; the control without it shows +10, so the test can fail",
+  "outcome": "as expected",
+  "trial": "D",
+  "title": "Payment event delivered twice: the effect happens once",
+  "code_version": "not-a-git-checkout",
+  "seed": 20261204,
+  "fictional": true
+}

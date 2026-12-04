@@ -1,0 +1,395 @@
+{
+  "started_at": "2026-12-04T13:20:10Z",
+  "finished_at": "2026-12-04T13:20:16Z",
+  "injected": {
+    "dog_reg_no": "FX-25-10693",
+    "dog_name": "Ashgrove Wren",
+    "true_owner": "Imogen Hale",
+    "owner_written": "Tobias Wray"
+  },
+  "migration": {
+    "passes": [
+      {
+        "pass": "owners",
+        "source_docs": 600,
+        "batches": 3,
+        "resumed_from": null,
+        "seconds": 0.191
+      },
+      {
+        "pass": "litters",
+        "source_docs": 551,
+        "batches": 3,
+        "resumed_from": null,
+        "seconds": 0.027
+      },
+      {
+        "pass": "dogs",
+        "source_docs": 3003,
+        "batches": 13,
+        "resumed_from": null,
+        "seconds": 0.558
+      },
+      {
+        "pass": "dog_parents",
+        "source_docs": 3003,
+        "batches": 13,
+        "resumed_from": null,
+        "seconds": 0.516
+      },
+      {
+        "pass": "litter_parents",
+        "source_docs": 551,
+        "batches": 3,
+        "resumed_from": null,
+        "seconds": 0.229
+      },
+      {
+        "pass": "transfers",
+        "source_docs": 3003,
+        "batches": 13,
+        "resumed_from": null,
+        "seconds": 0.663
+      },
+      {
+        "pass": "payments",
+        "source_docs": 3092,
+        "batches": 13,
+        "resumed_from": null,
+        "seconds": 0.668
+      },
+      {
+        "pass": "audit_events",
+        "source_docs": 11567,
+        "batches": 47,
+        "resumed_from": null,
+        "seconds": 1.604
+      },
+      {
+        "pass": "legacy_links",
+        "source_docs": 3003,
+        "batches": 13,
+        "resumed_from": null,
+        "seconds": 0.62
+      }
+    ],
+    "seconds": 5.081
+  },
+  "reconciliation": {
+    "gate": "BLOCKED",
+    "checks": [
+      {
+        "id": "counts",
+        "label": "Record counts per business entity",
+        "status": "pass",
+        "source": {
+          "owners": 600,
+          "dogs": 3003,
+          "parentage": 3003,
+          "current_owner": 3003,
+          "transfers": 2162,
+          "litters": 551,
+          "payments": 3092,
+          "audit": 11567,
+          "certificate_links": 3003
+        },
+        "target": {
+          "owners": 600,
+          "dogs": 3003,
+          "parentage": 3003,
+          "current_owner": 3003,
+          "transfers": 2162,
+          "litters": 551,
+          "payments": 3092,
+          "audit": 11567,
+          "certificate_links": 3003
+        },
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:owners",
+        "label": "Business facts identical: owners",
+        "status": "pass",
+        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
+        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:dogs",
+        "label": "Business facts identical: dogs",
+        "status": "pass",
+        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
+        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:parentage",
+        "label": "Business facts identical: parentage",
+        "status": "pass",
+        "source": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3",
+        "target": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:current_owner",
+        "label": "Business facts identical: current owner",
+        "status": "fail",
+        "source": "ee16118a69de356ba2b5212aeaf2f023611c837001108a392c361226323e34a5",
+        "target": "c12c4006b3b5cbd99c52092bac80c937ac96224f0522b776f0a59704e857aa88",
+        "detail": "",
+        "diff": [
+          {
+            "key": "FX-25-10693 Ashgrove Wren",
+            "field": "current owner",
+            "source": "Imogen Hale",
+            "target": "Tobias Wray"
+          }
+        ]
+      },
+      {
+        "id": "facts:transfers",
+        "label": "Business facts identical: transfers",
+        "status": "pass",
+        "source": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9",
+        "target": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:litters",
+        "label": "Business facts identical: litters",
+        "status": "pass",
+        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
+        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:payments",
+        "label": "Business facts identical: payments",
+        "status": "pass",
+        "source": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3",
+        "target": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:audit",
+        "label": "Business facts identical: audit",
+        "status": "pass",
+        "source": "0ccfafdeb8498e6dbb1b9af4498f6da2bc10e06b9230f8dc3f09fcb1cd841d52",
+        "target": "0ccfafdeb8498e6dbb1b9af4498f6da2bc10e06b9230f8dc3f09fcb1cd841d52",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "facts:certificate_links",
+        "label": "Business facts identical: certificate links",
+        "status": "pass",
+        "source": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
+        "target": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "orphans",
+        "label": "No reference left pointing at nothing",
+        "status": "pass",
+        "source": null,
+        "target": 0,
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "duplicates",
+        "label": "No duplicate registration, microchip, payment, transfer or audit event",
+        "status": "pass",
+        "source": null,
+        "target": 0,
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "cycles",
+        "label": "No dog is its own ancestor",
+        "status": "pass",
+        "source": null,
+        "target": 0,
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "pedigree",
+        "label": "Sires male, dams female, parents born before offspring",
+        "status": "pass",
+        "source": null,
+        "target": 0,
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "owner_matches_last_transfer",
+        "label": "Current owner is the recipient of the last transfer",
+        "status": "fail",
+        "source": null,
+        "target": 1,
+        "detail": "",
+        "diff": [
+          {
+            "key": "FX-25-10693",
+            "field": "current owner",
+            "source": "last transfer to Imogen Hale",
+            "target": "owner set to Tobias Wray"
+          }
+        ]
+      },
+      {
+        "id": "amounts",
+        "label": "Amounts per currency, never added across currencies",
+        "status": "pass",
+        "source": {
+          "EUR refunded": 4098,
+          "EUR succeeded": 159772,
+          "GBP refunded": 160632,
+          "GBP succeeded": 6187750,
+          "USD refunded": 8800,
+          "USD succeeded": 657320
+        },
+        "target": {
+          "EUR refunded": 4098,
+          "EUR succeeded": 159772,
+          "GBP refunded": 160632,
+          "GBP succeeded": 6187750,
+          "USD refunded": 8800,
+          "USD succeeded": 657320
+        },
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "audit",
+        "label": "Audit history: every event, date and actor kept",
+        "status": "pass",
+        "source": {
+          "dog.registered": 3003,
+          "dog.transferred": 2162,
+          "litter.registered": 551,
+          "owner.anonymised": 18,
+          "owner.created": 600,
+          "owner.signed_in": 2141,
+          "payment.refunded": 68,
+          "payment.succeeded": 3024
+        },
+        "target": {
+          "dog.registered": 3003,
+          "dog.transferred": 2162,
+          "litter.registered": 551,
+          "owner.anonymised": 18,
+          "owner.created": 600,
+          "owner.signed_in": 2141,
+          "payment.refunded": 68,
+          "payment.succeeded": 3024
+        },
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "anonymised",
+        "label": "Anonymised accounts stay anonymised; their dogs stay in the pedigree",
+        "status": "pass",
+        "source": {
+          "anonymised_accounts": 18
+        },
+        "target": {
+          "personal_fields_found": 0,
+          "pedigree_links_through_them": 683
+        },
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "identities",
+        "label": "Each account keeps its Google identity and payment customer",
+        "status": "pass",
+        "source": {
+          "google": 163,
+          "payment_customer": 600
+        },
+        "target": {
+          "google": 163,
+          "payment_customer": 600
+        },
+        "detail": "",
+        "diff": []
+      },
+      {
+        "id": "samples",
+        "label": "50 dogs drawn at random, compared field by field",
+        "status": "pass",
+        "source": {
+          "dogs": 50,
+          "fields": 690
+        },
+        "target": {
+          "mismatches": 0
+        },
+        "detail": "",
+        "diff": []
+      }
+    ],
+    "fingerprints": {
+      "owners": {
+        "source": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
+        "target": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf"
+      },
+      "dogs": {
+        "source": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
+        "target": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5"
+      },
+      "parentage": {
+        "source": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3",
+        "target": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3"
+      },
+      "current_owner": {
+        "source": "ee16118a69de356ba2b5212aeaf2f023611c837001108a392c361226323e34a5",
+        "target": "c12c4006b3b5cbd99c52092bac80c937ac96224f0522b776f0a59704e857aa88"
+      },
+      "transfers": {
+        "source": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9",
+        "target": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9"
+      },
+      "litters": {
+        "source": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
+        "target": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074"
+      },
+      "payments": {
+        "source": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3",
+        "target": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3"
+      },
+      "audit": {
+        "source": "0ccfafdeb8498e6dbb1b9af4498f6da2bc10e06b9230f8dc3f09fcb1cd841d52",
+        "target": "0ccfafdeb8498e6dbb1b9af4498f6da2bc10e06b9230f8dc3f09fcb1cd841d52"
+      },
+      "certificate_links": {
+        "source": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e",
+        "target": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e"
+      }
+    },
+    "blocked_by": [
+      "facts:current_owner",
+      "owner_matches_last_transfer"
+    ]
+  },
+  "counts_identical": true,
+  "expected": "counts identical, gate BLOCKED, discrepancy pinned to the owner link of the injected dog",
+  "outcome": "unexpected",
+  "trial": "C",
+  "title": "Wrong owner injected, counts identical: the cutover is blocked",
+  "code_version": "not-a-git-checkout",
+  "seed": 20261204,
+  "fictional": true
+}

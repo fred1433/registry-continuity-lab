@@ -1,0 +1,14 @@
+# Everything in this lab is fictional. Change the seed or the volumes here;
+# every number shown in results/ comes from a run with these values.
+[data]
+seed = 20261204
+owners = 600
+founder_dogs = 260
+dogs_target = 3000
+anonymised_owners = 18
+
+[run]
+batch_size = 250
+mongo_port = 27391
+pg_port = 54391
+samples = 50
