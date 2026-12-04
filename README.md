@@ -22,7 +22,7 @@ when every count matches.
 ```sh
 ./lab doctor        # what is installed
 ./lab up            # start MongoDB and Postgres locally (files in .run/)
-./lab trial all     # five trials, about two minutes; results in results/
+./lab trial all     # five trials, under a minute on a laptop; results in results/
 ./lab results       # one line per trial
 ./lab results C     # the detail of one trial, discrepancies included
 ./lab determinism   # same seed twice: identical fingerprints

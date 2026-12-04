@@ -182,7 +182,7 @@ def trial_C(cfg):
     counts = next(c for c in rec["checks"] if c["id"] == "counts")
     owner_fail = next(c for c in rec["checks"] if c["id"] == "facts:current_owner")
     names = {u["_id"]: u["fullName"] for u in mongo().registry.users.find({"_id": {"$in": [meta["owner_now"], meta["owner_before"]]}})}
-    pinned = any(d["key"] == str(meta["dog"]) for d in owner_fail["diff"])
+    pinned = any(d["key"].startswith(dog["regNo"]) and d["field"] == "current owner" for d in owner_fail["diff"])
     ok = rec["gate"] == "BLOCKED" and counts["status"] == "pass" and owner_fail["status"] == "fail" and pinned
     return _write("C", {"started_at": started, "finished_at": _now(), "injected": {
         "dog_reg_no": dog["regNo"], "dog_name": dog["name"], "true_owner": names[meta["owner_now"]],

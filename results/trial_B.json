@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:19:00Z",
-  "finished_at": "2026-12-04T13:19:13Z",
+  "started_at": "2026-12-04T13:21:12Z",
+  "finished_at": "2026-12-04T13:21:18Z",
   "after_kill": {
     "signal": "SIGKILL",
     "return_code": -9,
@@ -20,14 +20,14 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": "6ab8bca30100000000000258",
-        "seconds": 0.005
+        "seconds": 0.004
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": "6adeeb9d0300000000001701",
-        "seconds": 0.004
+        "seconds": 0.002
       },
       {
         "pass": "dogs",
@@ -55,7 +55,7 @@
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": "6b17eb3302000000000002b5",
-        "seconds": 0.001
+        "seconds": 0.002
       },
       {
         "pass": "payments",
@@ -69,17 +69,17 @@
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": "660b4b530500000000001f3c",
-        "seconds": 1.268
+        "seconds": 0.682
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.338
+        "seconds": 0.141
       }
     ],
-    "seconds": 1.631
+    "seconds": 0.84
   },
   "reconciliation_after_resume": {
     "gate": "PASS",
@@ -380,66 +380,66 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.18
+        "seconds": 0.054
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.027
+        "seconds": 0.053
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.668
+        "seconds": 0.261
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.497
+        "seconds": 0.202
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.025
+        "seconds": 0.023
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.719
+        "seconds": 0.149
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.679
+        "seconds": 0.168
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 1.555
+        "seconds": 0.696
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.169
+        "seconds": 0.127
       }
     ],
-    "seconds": 4.523
+    "seconds": 1.743
   },
   "reconciliation_after_rerun": {
     "gate": "PASS",
@@ -738,7 +738,7 @@
   "outcome": "as expected",
   "trial": "B",
   "title": "Killed mid-batch, then resumed: no duplicate, no lost event",
-  "code_version": "not-a-git-checkout",
+  "code_version": "65fc230",
   "seed": 20261204,
   "fictional": true
 }

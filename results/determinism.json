@@ -1,0 +1,18 @@
+{
+  "seed": 20261204,
+  "two_generations_identical": true,
+  "matches_archived_trial_A": true,
+  "fingerprints": {
+    "owners": "9d47759678a33f177f3c5bd094164511a4fd2cc8992a36de3f352dc5fc682faf",
+    "dogs": "4fb0456bb8d2ae59e6db7e267a21418fcc14a9a72a7eba168ae9ef3cd00e75d5",
+    "parentage": "6bd6327f096dd6b9b2755f2d951c275c3dfd1b41f2df3029d6b0d306b4d261b3",
+    "current_owner": "ee16118a69de356ba2b5212aeaf2f023611c837001108a392c361226323e34a5",
+    "transfers": "f31ab8ea44fdd7a4946830a077103483252dec173063111dff1393201192f3b9",
+    "litters": "1711560a65c49440be6d77d0044d28a164b954cad34818f9531dcb4ca383e074",
+    "payments": "68cd8de5c6b8b914e613e8d8aac6a63c0acd2b4e893d5ccc5e4dbc835a3fccb3",
+    "audit": "0ccfafdeb8498e6dbb1b9af4498f6da2bc10e06b9230f8dc3f09fcb1cd841d52",
+    "certificate_links": "8289808b5b6adccac69eef61d5e814760cb35a660ed2b9131ec221ce1914b22e"
+  },
+  "checked_at": "2026-12-04T13:21:40Z",
+  "code_version": "65fc230"
+}
