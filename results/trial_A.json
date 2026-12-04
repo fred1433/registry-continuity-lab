@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:21:09Z",
-  "finished_at": "2026-12-04T13:21:11Z",
+  "started_at": "2026-12-04T13:21:48Z",
+  "finished_at": "2026-12-04T13:21:53Z",
   "seeded_now": false,
   "source_counts": {
     "users": 600,
@@ -16,68 +16,68 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.036
+        "seconds": 0.236
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.032
+        "seconds": 0.106
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.243
+        "seconds": 0.645
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.392
+        "seconds": 0.276
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.032
+        "seconds": 0.04
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.152
+        "seconds": 1.219
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.157
+        "seconds": 0.248
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 0.659
+        "seconds": 1.514
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.193
+        "seconds": 0.622
       }
     ],
-    "seconds": 1.9
+    "seconds": 4.91
   },
-  "throughput_docs_per_second": 9901.6,
+  "throughput_docs_per_second": 3831.6,
   "reconciliation": {
     "gate": "PASS",
     "checks": [
@@ -451,7 +451,7 @@
   "outcome": "as expected",
   "trial": "A",
   "title": "Normal import: the record, its links and its history arrive intact",
-  "code_version": "65fc230",
+  "code_version": "4ff6351",
   "seed": 20261204,
   "fictional": true
 }

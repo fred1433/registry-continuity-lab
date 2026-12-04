@@ -67,9 +67,10 @@ def main(argv=None):
     for name in ("doctor", "up", "status", "seed", "determinism", "down"):
         sub.add_parser(name)
     tp = sub.add_parser("trial")
-    tp.add_argument("which", choices=["A", "B", "C", "D", "E", "all"], help="A, B, C, D, E or all")
+    norm = lambda v: "all" if v.lower() == "all" else v.upper()
+    tp.add_argument("which", type=norm, choices=["A", "B", "C", "D", "E", "all"], help="A, B, C, D, E or all")
     rp = sub.add_parser("results")
-    rp.add_argument("which", nargs="?", choices=["A", "B", "C", "D", "E"])
+    rp.add_argument("which", nargs="?", type=str.upper, choices=["A", "B", "C", "D", "E"])
     args = parser.parse_args(argv)
     if not args.cmd:
         parser.print_help()

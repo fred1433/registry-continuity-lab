@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:21:19Z",
-  "finished_at": "2026-12-04T13:21:22Z",
+  "started_at": "2026-12-04T13:22:04Z",
+  "finished_at": "2026-12-04T13:22:07Z",
   "injected": {
     "dog_reg_no": "FX-25-10693",
     "dog_name": "Ashgrove Wren",
@@ -14,66 +14,66 @@
         "source_docs": 600,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.099
+        "seconds": 0.062
       },
       {
         "pass": "litters",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.024
+        "seconds": 0.088
       },
       {
         "pass": "dogs",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.368
+        "seconds": 0.295
       },
       {
         "pass": "dog_parents",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.204
+        "seconds": 0.235
       },
       {
         "pass": "litter_parents",
         "source_docs": 551,
         "batches": 3,
         "resumed_from": null,
-        "seconds": 0.03
+        "seconds": 0.025
       },
       {
         "pass": "transfers",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.172
+        "seconds": 0.303
       },
       {
         "pass": "payments",
         "source_docs": 3092,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.191
+        "seconds": 0.18
       },
       {
         "pass": "audit_events",
         "source_docs": 11567,
         "batches": 47,
         "resumed_from": null,
-        "seconds": 1.253
+        "seconds": 0.684
       },
       {
         "pass": "legacy_links",
         "source_docs": 3003,
         "batches": 13,
         "resumed_from": null,
-        "seconds": 0.351
+        "seconds": 0.165
       }
     ],
-    "seconds": 2.698
+    "seconds": 2.047
   },
   "reconciliation": {
     "gate": "BLOCKED",
@@ -386,10 +386,10 @@
   },
   "counts_identical": true,
   "expected": "counts identical, gate BLOCKED, discrepancy pinned to the owner link of the injected dog",
-  "outcome": "unexpected",
+  "outcome": "as expected",
   "trial": "C",
   "title": "Wrong owner injected, counts identical: the cutover is blocked",
-  "code_version": "65fc230",
+  "code_version": "4ff6351",
   "seed": 20261204,
   "fictional": true
 }

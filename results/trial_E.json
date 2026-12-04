@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:21:26Z",
-  "finished_at": "2026-12-04T13:21:34Z",
+  "started_at": "2026-12-04T13:22:11Z",
+  "finished_at": "2026-12-04T13:22:19Z",
   "legacy_path": "/certificates/6889c113020000000000036d",
   "first_response": "HTTP/1.0 301 Moved Permanently",
   "location": "/certificates/7d6df30a-1483-577d-a80d-236f78a26a70",
@@ -15,7 +15,7 @@
   "outcome": "as expected",
   "trial": "E",
   "title": "Old certificate links still resolve after the move",
-  "code_version": "65fc230",
+  "code_version": "4ff6351",
   "seed": 20261204,
   "fictional": true
 }

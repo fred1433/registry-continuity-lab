@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-04T13:21:22Z",
-  "finished_at": "2026-12-04T13:21:26Z",
+  "started_at": "2026-12-04T13:22:07Z",
+  "finished_at": "2026-12-04T13:22:11Z",
   "event": {
     "id": "evt_test_lab_0001",
     "type": "checkout.session.completed",
@@ -35,7 +35,7 @@
   "outcome": "as expected",
   "trial": "D",
   "title": "Payment event delivered twice: the effect happens once",
-  "code_version": "65fc230",
+  "code_version": "4ff6351",
   "seed": 20261204,
   "fictional": true
 }
