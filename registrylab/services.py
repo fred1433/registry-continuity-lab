@@ -78,7 +78,7 @@ def up():
         (RUN / "mongo").mkdir(exist_ok=True)
         log = open(RUN / "mongod.log", "ab")
         proc = subprocess.Popen(["mongod", "--dbpath", str(RUN / "mongo"), "--port", str(mport),
-                                 "--bind_ip", "127.0.0.1", "--quiet"],
+                                 "--bind_ip", "127.0.0.1", "--nounixsocket", "--quiet"],
                                 stdout=log, stderr=log, start_new_session=True)
         (RUN / "mongod.pid").write_text(str(proc.pid))
         for _ in range(60):
@@ -93,9 +93,14 @@ def up():
                         "--locale=C"], check=True, capture_output=True)
     status = subprocess.run(["pg_ctl", "-D", str(pgdata), "status"], capture_output=True)
     if status.returncode != 0:
-        subprocess.run(["pg_ctl", "-D", str(pgdata), "-l", str(RUN / "pg.log"), "-w", "-o",
-                        "-p %d -c listen_addresses=127.0.0.1 -k %s" % (pport, RUN), "start"],
-                       check=True, capture_output=True)
+        # TCP on 127.0.0.1 only; no Unix socket (its path length is capped and
+        # a deep checkout directory would exceed it).
+        started = subprocess.run(["pg_ctl", "-D", str(pgdata), "-l", str(RUN / "pg.log"), "-w", "-o",
+                                  "-p %d -c listen_addresses=127.0.0.1 -c unix_socket_directories=''" % pport,
+                                  "start"], capture_output=True, text=True)
+        if started.returncode != 0:
+            tail = (RUN / "pg.log").read_text(errors="replace").strip().splitlines()[-3:]
+            raise LabError("Postgres did not start:\n  " + "\n  ".join(tail))
     admin = psycopg.connect(host="127.0.0.1", port=pport, user="postgres", dbname="postgres", autocommit=True)
     if not admin.execute("select 1 from pg_database where datname = %s", [DB]).fetchone():
         admin.execute("create database %s" % DB)
